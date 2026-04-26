@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nick War Art - Consultation Sheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --red: #d32f2f;
+            --white: #f5f5f5;
+            --gray: #2a2a2a;
+            --light-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--black);
+            border: 2px solid var(--red);
+            padding: 40px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--red);
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+
+        .header p {
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: var(--light-gray);
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            animation: slideUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+        .form-group:nth-child(6) { animation-delay: 0.6s; }
+        .form-group:nth-child(7) { animation-delay: 0.7s; }
+        .form-group:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+
+        label .required {
+            color: var(--red);
+            margin-left: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            background: var(--gray);
+            border: 1px solid #444;
+            color: var(--white);
+            font-family: 'Georgia', serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--red);
+            background: var(--gray);
+            box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Georgia', serif;
+        }
+
+        .file-upload {
+            position: relative;
+            display: block;
+            cursor: pointer;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: var(--gray);
+            border: 2px dashed #444;
+            color: var(--light-gray);
+            font-size: 14px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .file-input-label:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        #photoInput {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .submit-btn {
+            background: var(--red);
+            color: var(--white);
+            border: 2px solid var(--red);
+        }
+
+        .submit-btn:hover {
+            background: transparent;
+            color: var(--red);
+        }
+
+        .reset-btn {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .reset-btn:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(211, 47, 47, 0.15);
+            border: 2px solid var(--red);
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        .success-message h2 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--red);
+        }
+
+        .success-message p {
+            font-size: 13px;
+            color: var(--light-gray);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .note {
+            font-size: 11px;
+            color: #999;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 24px;
+                border: 2px solid var(--red);
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-message" id="successMessage">
+            <h2>Thank you for your idea!</h2>
+            <p>I'll get back to you shortly.</p>
+        </div>
+
+        <form id="intakeForm">
+            <div class="header">
+                <h1>Consultation Sheet</h1>
+                <p>Winnipeg Show</p>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="placement">Placement / Body Part <span class="required">*</span></label>
+                <input type="text" id="placement" name="placement" placeholder="e.g., chest, sleeve, back" required>
+            </div>
+
+            <div class="form-group">
+                <label for="size">Approximate Size <span class="required">*</span></label>
+                <select id="size" name="size" required>
+                    <option value="">Select a size</option>
+                    <option value="small">Small (2-3 inches)</option>
+                    <option value="medium">Medium (4-6 inches)</option>
+                    <option value="large">Large (7-10 inches)</option>
+                    <option value="xlarge">Extra Large (10+ inches)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="idea">Piece Idea / Concept <span class="required">*</span></label>
+                <textarea id="idea" name="idea" placeholder="Describe the tattoo concept you're interested in..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="budget">Budget <span class="required">*</span></label>
+                <input type="number" id="budget" name="budget" placeholder="$ amount" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Reference Photo (Optional)</label>
+                <div class="file-upload">
+                    <label for="photoInput" class="file-input-label">
+                        📷 Click to upload or drag photo here
+                    </label>
+                    <input type="file" id="photoInput" name="photo" accept="image/*">
+                    <div class="file-name" id="fileName"></div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="submit-btn">Submit</button>
+                <button type="reset" class="reset-btn">Clear</button>
+            </div>
+
+            <p class="note">We'll review your submission and reach out to schedule your consultation.</p>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('intakeForm');
+        const photoInput = document.getElementById('photoInput');
+        const fileName = document.getElementById('fileName');
+        const successMessage = document.getElementById('successMessage');
+
+        // File upload handling
+        photoInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                fileName.textContent = `✓ ${e.target.files[0].name} selected`;
+            }
+        });
+
+        // Drag and drop
+        document.querySelector('.file-input-label').addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.currentTarget.style.borderColor = '#d32f2f';
+        });
+
+        document.querySelector('.file-input-label').addEventListener('dragleave', (e) => {
+            e.currentTarget.style.borderColor = '#444';
+        });
+
+        document.querySelector('.file-input-label').addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.currentTarget.style.borderColor = '#444';
+            if (e.dataTransfer.files.length > 0) {
+                photoInput.files = e.dataTransfer.files;
+                fileName.textContent = `✓ ${e.dataTransfer.files[0].name} selected`;
+            }
+        });
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                placement: formData.get('placement'),
+                size: formData.get('size'),
+                idea: formData.get('idea'),
+                budget: formData.get('budget'),
+                photoFileName: photoInput.files.length > 0 ? photoInput.files[0].name : 'No file',
+                timestamp: new Date().toLocaleString()
+            };
+
+            try {
+                // Send to FormSubmit.co (free service that sends to your email)
+                const response = await fetch('https://formsubmit.co/ajax/nick.war.art@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    successMessage.style.display = 'block';
+                    form.style.display = 'none';
+                    
+                    // Reset after 5 seconds
+                    setTimeout(() => {
+                        form.reset();
+                        form.style.display = 'block';
+                        successMessage.style.display = 'none';
+                        fileName.textContent = '';
+                    }, 5000);
+                } else {
+                    alert('There was an issue submitting your form. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('There was an issue submitting your form. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>
